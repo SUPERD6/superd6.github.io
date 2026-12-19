@@ -28,4 +28,4 @@ if (!readFileSync(resolve(output, 'Hongyu_Deng_Academic_CV.pdf')).equals(
   readFileSync(resolve(root, 'public/Hongyu_Deng_Academic_CV.pdf')),
 )) throw new Error('Exported CV does not match the source PDF.');
 writeFileSync(resolve(output, '.nojekyll'), '');
-console.log('GitHub Pages export verified: profile, paper links, favicon, and CV.');
+console.log('GitHub Pages export verified: profile, paper links, favicon, CV, and the relayline redirect.');
