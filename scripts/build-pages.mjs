@@ -21,7 +21,7 @@ if (!html.includes(profile.name) || !html.includes(profile.email)) {
 for (const paper of profile.publications) {
   if (!html.includes(paper.url)) throw new Error('Static export is missing a paper link.');
 }
-for (const asset of ['Hongyu_Deng_Academic_CV.pdf', 'favicon.svg']) {
+for (const asset of ['Hongyu_Deng_Academic_CV.pdf', 'favicon.svg', 'relayline/index.html']) {
   if (!existsSync(resolve(output, asset))) throw new Error(`Missing public asset: ${asset}`);
 }
 if (!readFileSync(resolve(output, 'Hongyu_Deng_Academic_CV.pdf')).equals(
