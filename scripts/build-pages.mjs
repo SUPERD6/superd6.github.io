@@ -21,11 +21,11 @@ if (!html.includes(profile.name) || !html.includes(profile.email)) {
 for (const paper of profile.publications) {
   if (!html.includes(paper.url)) throw new Error('Static export is missing a paper link.');
 }
-for (const asset of ['Hongyu_Deng_Academic_CV.pdf', 'favicon.svg']) {
+for (const asset of ['Hongyu_Deng_Academic_CV.pdf', 'favicon.svg', 'relayline/index.html']) {
   if (!existsSync(resolve(output, asset))) throw new Error(`Missing public asset: ${asset}`);
 }
 if (!readFileSync(resolve(output, 'Hongyu_Deng_Academic_CV.pdf')).equals(
   readFileSync(resolve(root, 'public/Hongyu_Deng_Academic_CV.pdf')),
 )) throw new Error('Exported CV does not match the source PDF.');
 writeFileSync(resolve(output, '.nojekyll'), '');
-console.log('GitHub Pages export verified: profile, paper links, favicon, and CV.');
+console.log('GitHub Pages export verified: profile, paper links, favicon, CV, and the relayline redirect.');
